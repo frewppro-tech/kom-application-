@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="APPLICATION_1.CreateEventPageEdit"
+             Title="Ново събитие"
+             BackgroundColor="#F4FBF8"
+             Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.Resources>
+        <Color x:Key="Primary">#006A60</Color>
+        <Color x:Key="OnSurface">#171D1B</Color>
+        <Color x:Key="OnSurfaceVariant">#3F4946</Color>
+        <Color x:Key="Container">#CDE8E1</Color>
+
+        <Style x:Key="FieldCard" TargetType="Border">
+            <Setter Property="Stroke" Value="#BFC9C5" />
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="Padding" Value="12,8" />
+            <Setter Property="StrokeShape">
+                <Setter.Value>
+                    <RoundRectangle CornerRadius="8" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="FieldLabel" TargetType="Label">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="TextColor" Value="{StaticResource Primary}" />
+            <Setter Property="BackgroundColor" Value="#F4FBF8" />
+            <Setter Property="Padding" Value="4,0" />
+            <Setter Property="Margin" Value="12,0,0,0" />
+            <Setter Property="HorizontalOptions" Value="Start" />
+            <Setter Property="VerticalOptions" Value="Start" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Ред 0: заглавна лента -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*" HeightRequest="64" Padding="8,0">
+            <Border WidthRequest="48" HeightRequest="48" StrokeThickness="0"
+                    BackgroundColor="Transparent" StrokeShape="RoundRectangle 24">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackTapped" />
+                </Border.GestureRecognizers>
+                <Label Text="✕" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center"
+                       TextColor="{StaticResource OnSurface}" />
+            </Border>
+            <Label x:Name="HeaderLabel" Grid.Column="1" Text="Ново събитие" FontSize="20" FontAttributes="Bold"
+                   VerticalOptions="Center" Margin="8,0,0,0"
+                   TextColor="{StaticResource OnSurface}" />
+        </Grid>
+
+        <!-- Ред 1: скролираща форма -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16,8,16,104" Spacing="12">
+
+                <!-- Заглавие -->
+                <Grid>
+                    <Border Style="{StaticResource FieldCard}" Margin="0,8,0,0">
+                        <Entry x:Name="TitleEntry"
+                               Text="Вечер на настолни игри"
+                               Placeholder="Заглавие на събитието"
+                               FontSize="16"
+                               TextColor="{StaticResource OnSurface}" />
+                    </Border>
+                    <Label Text="Заглавие" Style="{StaticResource FieldLabel}" />
+                </Grid>
+
+                <!-- Категория (падащо меню) -->
+                <Grid>
+                    <Border Style="{StaticResource FieldCard}" Margin="0,8,0,0">
+                        <Picker x:Name="CategoryPicker"
+                                Title="Избери категория"
+                                TitleColor="{StaticResource OnSurfaceVariant}"
+                                SelectedIndexChanged="OnCategoryChanged"
+                                FontSize="16"
+                                TextColor="{StaticResource OnSurface}" />
+                    </Border>
+                    <Label Text="Категория" Style="{StaticResource FieldLabel}" />
+                </Grid>
+
+                <!-- Описание -->
+                <Grid>
+                    <Border Style="{StaticResource FieldCard}" Margin="0,8,0,0" MinimumHeightRequest="88">
+                        <Editor x:Name="DescriptionEditor"
+                                AutoSize="TextChanges"
+                                Placeholder="Разкажи накратко какво да очакват участниците…"
+                                FontSize="16"
+                                TextColor="{StaticResource OnSurface}" />
+                    </Border>
+                    <Label Text="Описание" Style="{StaticResource FieldLabel}" />
+                </Grid>
+
+                <!-- Начало и Край -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <Grid Grid.Column="0">
+                        <Border Style="{StaticResource FieldCard}" Margin="0,8,0,0">
+                            <HorizontalStackLayout Spacing="8">
+                                <DatePicker x:Name="StartDatePicker" Format="dd MMM" FontSize="16"
+                                            TextColor="{StaticResource OnSurface}" />
+                                <TimePicker x:Name="StartTimePicker" Time="19:00:00" Format="HH:mm" FontSize="16"
+                                            TextColor="{StaticResource OnSurface}" />
+                            </HorizontalStackLayout>
+                        </Border>
+                        <Label Text="Начало" Style="{StaticResource FieldLabel}" />
+                    </Grid>
+                    <Grid Grid.Column="1">
+                        <Border Style="{StaticResource FieldCard}" Margin="0,8,0,0">
+                            <HorizontalStackLayout Spacing="8">
+                                <DatePicker x:Name="EndDatePicker" Format="dd MMM" FontSize="16"
+                                            TextColor="{StaticResource OnSurface}" />
+                                <TimePicker x:Name="EndTimePicker" Time="23:00:00" Format="HH:mm" FontSize="16"
+                                            TextColor="{StaticResource OnSurface}" />
+                            </HorizontalStackLayout>
+                        </Border>
+                        <Label Text="Край" Style="{StaticResource FieldLabel}" />
+                    </Grid>
+                </Grid>
+
+                <!-- Локация: място за картата (ще се добави по-късно) -->
+                <Label Text="ЛОКАЦИЯ" FontSize="12" FontAttributes="Bold" CharacterSpacing="1"
+                       TextColor="{StaticResource OnSurfaceVariant}" />
+                <Border StrokeShape="RoundRectangle 16" Stroke="#BFC9C5" StrokeThickness="1"
+                        BackgroundColor="#E3EBE8" HeightRequest="150">
+                    <Label Text="Тук ще бъде картата" HorizontalOptions="Center" VerticalOptions="Center"
+                           TextColor="{StaticResource OnSurfaceVariant}" />
+                </Border>
+
+                <!-- Краен срок за записване и Места -->
+                <Grid ColumnDefinitions="*,112" ColumnSpacing="12">
+                    <Grid Grid.Column="0">
+                        <Border Style="{StaticResource FieldCard}" Margin="0,8,0,0">
+                            <HorizontalStackLayout Spacing="8">
+                                <DatePicker x:Name="DeadlineDatePicker" Format="dd MMM" FontSize="16"
+                                            TextColor="{StaticResource OnSurface}" />
+                                <TimePicker x:Name="DeadlineTimePicker" Time="20:00:00" Format="HH:mm" FontSize="16"
+                                            TextColor="{StaticResource OnSurface}" />
+                            </HorizontalStackLayout>
+                        </Border>
+                        <Label Text="Краен срок за записване" Style="{StaticResource FieldLabel}" />
+                    </Grid>
+                    <Grid Grid.Column="1">
+                        <Border Style="{StaticResource FieldCard}" Margin="0,8,0,0">
+                            <Entry x:Name="SeatsEntry" Text="16" Keyboard="Numeric" MaxLength="4" FontSize="16"
+                                   TextColor="{StaticResource OnSurface}" />
+                        </Border>
+                        <Label Text="Места" Style="{StaticResource FieldLabel}" />
+                    </Grid>
+                </Grid>
+
+                <!-- Съобщение за валидация -->
+                <Label x:Name="ValidationLabel" FontSize="12"
+                       Text="Краят трябва да е след началото, а крайният срок за записване — не по-късно от началото."
+                       TextColor="{StaticResource OnSurfaceVariant}" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Долна лента — след ScrollView, за да се рисува върху него -->
+        <Border Grid.RowSpan="2" VerticalOptions="End"
+                BackgroundColor="White" Stroke="#BFC9C5" StrokeThickness="0.5" Padding="16,12">
+            <HorizontalStackLayout HorizontalOptions="End" Spacing="12">
+
+                <Border Stroke="#BFC9C5" StrokeThickness="1" Padding="20,10"
+                        StrokeShape="RoundRectangle 20" BackgroundColor="Transparent">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCancelTapped" />
+                    </Border.GestureRecognizers>
+                    <Label Text="Отказ" FontAttributes="Bold"
+                           TextColor="{StaticResource OnSurface}" />
+                </Border>
+
+                <Border BackgroundColor="{StaticResource Primary}" StrokeThickness="0" Padding="20,10"
+                        StrokeShape="RoundRectangle 20">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnPublishTapped" />
+                    </Border.GestureRecognizers>
+                    <Label x:Name="PublishLabel" Text="Преглед и публикуване" FontAttributes="Bold" TextColor="White" />
+                </Border>
+
+            </HorizontalStackLayout>
+        </Border>
+
+    </Grid>
+
+</ContentPage>

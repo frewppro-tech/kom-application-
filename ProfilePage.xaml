@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="APPLICATION_1.ProfilePage"
+             Title="Профил"
+             BackgroundColor="#F4FBF8"
+             Shell.NavBarIsVisible="False">
+
+    <ContentPage.Resources>
+        <Color x:Key="Primary">#006A60</Color>
+        <Color x:Key="OnSurface">#171D1B</Color>
+        <Color x:Key="OnSurfaceVariant">#3F4946</Color>
+        <Color x:Key="Container">#CDE8E1</Color>
+
+        <!-- „Изход от акаунта“: зелен контур; при посочване и натискане се оцветява -->
+        <Style x:Key="LogoutButton" TargetType="Button">
+            <Setter Property="HeightRequest" Value="52" />
+            <Setter Property="CornerRadius" Value="26" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="BorderWidth" Value="2" />
+            <Setter Property="BorderColor" Value="#006A60" />
+            <Setter Property="TextColor" Value="#006A60" />
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="Transparent" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="PointerOver">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="#E3F1ED" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Pressed">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="#CDE8E1" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+
+        <!-- „Изтриване на акаунт“: червен контур; при посочване и натискане се оцветява -->
+        <Style x:Key="DeleteButton" TargetType="Button">
+            <Setter Property="HeightRequest" Value="52" />
+            <Setter Property="CornerRadius" Value="26" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="BorderWidth" Value="2" />
+            <Setter Property="BorderColor" Value="#BA1A1A" />
+            <Setter Property="TextColor" Value="#BA1A1A" />
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="Transparent" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="PointerOver">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="#FDF0F0" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Pressed">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="#F9D7D7" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout>
+
+            <!-- ХЕДЪР: назад (горе вляво) · заглавие -->
+            <Grid Padding="12,10,16,5" ColumnDefinitions="Auto,*" ColumnSpacing="8">
+
+                <Border x:Name="BackButton"
+                        Grid.Column="0"
+                        VerticalOptions="Center"
+                        BackgroundColor="#F4FBF8"
+                        Stroke="#BFC9C5"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 22"
+                        Padding="14,8">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBackTapped" />
+                        <PointerGestureRecognizer PointerEntered="OnBackPointerEntered"
+                                                  PointerExited="OnBackPointerExited" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="6">
+                        <Label Text="←" FontSize="20" TextColor="#006A60" VerticalOptions="Center" />
+                        <Label Text="Назад" FontSize="15" FontAttributes="Bold" TextColor="#006A60" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Border>
+
+                <Label Grid.Column="1"
+                       Text="Профил"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="#171D1B"
+                       VerticalOptions="Center" />
+            </Grid>
+
+            <!-- Аватар, име, имейл -->
+            <Grid Padding="16,12,16,20" ColumnDefinitions="Auto,*">
+                <Border WidthRequest="96" HeightRequest="96" StrokeThickness="0"
+                        BackgroundColor="{StaticResource Primary}" StrokeShape="RoundRectangle 48">
+                    <Label x:Name="InitialsLabel" FontSize="34" TextColor="White"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Margin="20,0,0,0" Spacing="2">
+                    <Label x:Name="NameLabel" FontSize="24" TextColor="{StaticResource OnSurface}" />
+                    <Label x:Name="EmailLabel" FontSize="15" TextColor="{StaticResource OnSurfaceVariant}" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <BoxView HeightRequest="1" Color="#DDE5E2" />
+
+            <!-- Начален екран -->
+            <Grid Padding="16,18" ColumnDefinitions="*,Auto">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnHomeTapped" />
+                </Grid.GestureRecognizers>
+                <Label Text="Начален екран" FontSize="17" TextColor="{StaticResource OnSurface}" />
+                <Label Grid.Column="1" Text="›" FontSize="20" TextColor="{StaticResource OnSurfaceVariant}" />
+            </Grid>
+
+            <!-- Моите регистрации -->
+            <Grid Padding="16,18" ColumnDefinitions="*,Auto">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnRegistrationsTapped" />
+                </Grid.GestureRecognizers>
+                <Label Text="Моите регистрации" FontSize="17" TextColor="{StaticResource OnSurface}" />
+                <Label x:Name="RegistrationsCountLabel" Grid.Column="1" FontSize="15"
+                       TextColor="{StaticResource OnSurfaceVariant}" />
+            </Grid>
+
+            <!-- Събития, които организирам -->
+            <Grid Padding="16,18" ColumnDefinitions="*,Auto">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnOrganizedTapped" />
+                </Grid.GestureRecognizers>
+                <Label Text="Събития, които организирам" FontSize="17" TextColor="{StaticResource OnSurface}" />
+                <Label x:Name="OrganizedCountLabel" Grid.Column="1" FontSize="15"
+                       TextColor="{StaticResource OnSurfaceVariant}" />
+            </Grid>
+
+            <BoxView HeightRequest="1" Color="#DDE5E2" />
+
+            <!-- Настройки -->
+            <Label Text="НАСТРОЙКИ" FontSize="14" CharacterSpacing="1" FontAttributes="Bold"
+                   TextColor="{StaticResource OnSurfaceVariant}" Padding="16,24,16,8" />
+
+            <Grid Padding="16,10" ColumnDefinitions="*,Auto">
+                <Label Text="Достъп до местоположение" FontSize="17" VerticalOptions="Center"
+                       TextColor="{StaticResource OnSurface}" />
+                <Switch x:Name="LocationSwitch" Grid.Column="1"
+                        OnColor="{StaticResource Primary}"
+                        Toggled="OnLocationToggled" />
+            </Grid>
+
+            <Grid Padding="16,18" ColumnDefinitions="*,Auto">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnLanguageTapped" />
+                </Grid.GestureRecognizers>
+                <Label Text="Език на интерфейса" FontSize="17" TextColor="{StaticResource OnSurface}" />
+                <Label Grid.Column="1" Text="Български" FontSize="15"
+                       TextColor="{StaticResource OnSurfaceVariant}" />
+            </Grid>
+
+            <BoxView HeightRequest="1" Color="#DDE5E2" Margin="0,8,0,0" />
+
+            <!-- Бутоните -->
+            <VerticalStackLayout Padding="16,24,16,32" Spacing="14">
+                <Button Text="Изход от акаунта"
+                        Style="{StaticResource LogoutButton}"
+                        Clicked="OnLogoutClicked" />
+                <Button Text="Изтриване на акаунт"
+                        Style="{StaticResource DeleteButton}"
+                        Clicked="OnDeleteClicked" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

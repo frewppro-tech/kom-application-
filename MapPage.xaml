@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="APPLICATION_1.MapPage"
+             Title="Карта"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F4FBF8">
+
+    <ContentPage.Resources>
+        <Color x:Key="Primary">#006A60</Color>
+        <Color x:Key="OnSurface">#171D1B</Color>
+        <Color x:Key="OnSurfaceVariant">#3F4946</Color>
+        <Color x:Key="Container">#CDE8E1</Color>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- ХЕДЪР: назад (горе вляво) · заглавие -->
+        <Grid Padding="12,10,16,5" ColumnDefinitions="Auto,*" ColumnSpacing="8">
+
+            <Border x:Name="BackButton"
+                    Grid.Column="0"
+                    VerticalOptions="Center"
+                    BackgroundColor="#F4FBF8"
+                    Stroke="#BFC9C5"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 22"
+                    Padding="14,8">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackTapped" />
+                    <PointerGestureRecognizer PointerEntered="OnBackPointerEntered"
+                                              PointerExited="OnBackPointerExited" />
+                </Border.GestureRecognizers>
+                <HorizontalStackLayout Spacing="6">
+                    <Label Text="←" FontSize="20" TextColor="#006A60" VerticalOptions="Center" />
+                    <Label Text="Назад" FontSize="15" FontAttributes="Bold" TextColor="#006A60" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Border>
+
+            <Label Grid.Column="1"
+                   Text="Карта"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="#171D1B"
+                   VerticalOptions="Center" />
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout>
+
+                <Label Text="На карта"
+                       FontSize="14"
+                       TextColor="#006A60"
+                       Padding="16,10">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnMapTapped" />
+                    </Label.GestureRecognizers>
+                </Label>
+
+                <Label Text="БЛИЗО ДО МЕН"
+                       FontSize="13"
+                       CharacterSpacing="1"
+                       TextColor="#3F4946"
+                       Padding="16,10,16,4" />
+
+                <ScrollView Orientation="Horizontal"
+                            HorizontalScrollBarVisibility="Never">
+                    <HorizontalStackLayout Padding="16,4,16,12"
+                                           Spacing="8">
+
+                        <Border StrokeShape="RoundRectangle 8"
+                                StrokeThickness="0"
+                                BackgroundColor="{StaticResource Container}"
+                                Padding="14,6">
+                            <Label Text="Всички"
+                                   FontSize="14"
+                                   TextColor="#00201C" />
+                        </Border>
+
+                        <Border StrokeShape="RoundRectangle 8"
+                                Stroke="#BFC9C5"
+                                BackgroundColor="Transparent"
+                                Padding="14,6">
+                            <Label Text="Спорт"
+                                   FontSize="14"
+                                   TextColor="{StaticResource OnSurfaceVariant}" />
+                        </Border>
+
+                    </HorizontalStackLayout>
+                </ScrollView>
+
+                <Border ClassId="e1"
+                        WidthRequest="188"
+                        HorizontalOptions="Start"
+                        Margin="16,0"
+                        Stroke="#BFC9C5"
+                        StrokeShape="RoundRectangle 16"
+                        BackgroundColor="Transparent"
+                        Padding="0">
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnEventTapped" />
+                    </Border.GestureRecognizers>
+
+                    <VerticalStackLayout>
+                        <Grid HeightRequest="88"
+                              BackgroundColor="#CDE8E1">
+                            <Border HorizontalOptions="Start"
+                                    VerticalOptions="End"
+                                    Margin="8"
+                                    BackgroundColor="White"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 6"
+                                    Padding="6,2">
+                                <Label Text="1,2 км"
+                                       FontSize="11"
+                                       TextColor="#00504A" />
+                            </Border>
+                        </Grid>
+
+                        <Label Text="Нощно бягане в Борисовата градина"
+                               FontSize="14"
+                               TextColor="#171D1B"
+                               LineBreakMode="TailTruncation"
+                               MaxLines="2"
+                               Padding="8,6,8,10" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

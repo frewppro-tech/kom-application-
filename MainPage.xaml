@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="APPLICATION_1.MainPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F4FBF8">
+
+    <ContentPage.Resources>
+        <Style x:Key="TileIcon" TargetType="Label">
+            <Setter Property="FontSize" Value="44" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="TileText" TargetType="Label">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*" Padding="16,0,16,24">
+
+        <!-- Приветствие -->
+        <VerticalStackLayout Padding="8,40,8,28">
+            <Label Text="Здравей, Петър" FontSize="28" TextColor="#171D1B" />
+            <Label Text="6 събития наблизо тази седмица" FontSize="15" TextColor="#3F4946" />
+        </VerticalStackLayout>
+
+        <!-- Четирите плочки — всяка със собствен цвят -->
+        <Grid Grid.Row="1"
+              RowDefinitions="*,*" ColumnDefinitions="*,*"
+              RowSpacing="16" ColumnSpacing="16">
+
+            <!-- Събития: тъмнозелена -->
+            <Border Grid.Row="0" Grid.Column="0" ClassId="events"
+                    BackgroundColor="#006A60" Stroke="#006A60" StrokeShape="RoundRectangle 24">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnTileTapped" />
+                    <PointerGestureRecognizer PointerEntered="OnTilePointerEntered"
+                                              PointerExited="OnTilePointerExited" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="12">
+                    <Label Style="{StaticResource TileIcon}" Text="📅" />
+                    <Label Style="{StaticResource TileText}" Text="Събития" TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Карта: мента -->
+            <Border Grid.Row="0" Grid.Column="1" ClassId="map"
+                    BackgroundColor="#CDE8E1" Stroke="#CDE8E1" StrokeShape="RoundRectangle 24">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnTileTapped" />
+                    <PointerGestureRecognizer PointerEntered="OnTilePointerEntered"
+                                              PointerExited="OnTilePointerExited" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="12">
+                    <Label Style="{StaticResource TileIcon}" Text="📍" />
+                    <Label Style="{StaticResource TileText}" Text="Карта" TextColor="#171D1B" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Моите: пясъчна -->
+            <Border Grid.Row="1" Grid.Column="0" ClassId="mine"
+                    BackgroundColor="#FFE3B8" Stroke="#FFE3B8" StrokeShape="RoundRectangle 24">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnTileTapped" />
+                    <PointerGestureRecognizer PointerEntered="OnTilePointerEntered"
+                                              PointerExited="OnTilePointerExited" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="12">
+                    <Label Style="{StaticResource TileIcon}" Text="🎫" />
+                    <Label Style="{StaticResource TileText}" Text="Моите" TextColor="#171D1B" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Профил: светлосиня -->
+            <Border Grid.Row="1" Grid.Column="1" ClassId="profile"
+                    BackgroundColor="#D6E4FF" Stroke="#D6E4FF" StrokeShape="RoundRectangle 24">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnTileTapped" />
+                    <PointerGestureRecognizer PointerEntered="OnTilePointerEntered"
+                                              PointerExited="OnTilePointerExited" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="12">
+                    <Label Style="{StaticResource TileIcon}" Text="👤" />
+                    <Label Style="{StaticResource TileText}" Text="Профил" TextColor="#171D1B" />
+                </VerticalStackLayout>
+            </Border>
+
+        </Grid>
+    </Grid>
+</ContentPage>
